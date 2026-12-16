@@ -4,7 +4,15 @@
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
-@use 'tailwindcss';
+// Theme Colors
+$primary: #1e40af;
+$secondary: #0f172a;
+$success: #059669;
+$danger: #dc2626;
+$warning: #f59e0b;
+$light: #f8fafc;
+$dark: #0f172a;
+$white: #ffffff;
 
 
 html {
@@ -39,3 +47,24 @@ body {
   height: 100%;
 }
 /* You can add global styles to this file, and also import other style files */
+
+// ======================
+// ANGULAR MATERIAL SNACKBARS
+// ======================
+.mat-mdc-snack-bar-container.snackbar-success {
+  --mat-snack-bar-container-color: #{$success};
+  --mat-snack-bar-supporting-text-color: #{$white};
+  --mat-snack-bar-button-color: #{$white};
+}
+
+.mat-mdc-snack-bar-container.snackbar-danger {
+  --mat-snack-bar-container-color: #{$danger};
+  --mat-snack-bar-supporting-text-color: #{$white};
+  --mat-snack-bar-button-color: #{$white};
+}
+
+.mat-mdc-snack-bar-container.snackbar-warning {
+  --mat-snack-bar-container-color: #{$warning};
+  --mat-snack-bar-supporting-text-color: #{$white};
+  --mat-snack-bar-button-color: #{$white};
+}

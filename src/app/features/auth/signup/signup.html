@@ -1,0 +1,102 @@
+<div class="min-h-screen flex">
+
+     <!-- LEFT SIDE - IMAGE -->
+  <div class="hidden lg:block lg:w-1/2 relative">
+    <img src="/assets/sugarcane_photo.png"
+         alt="Healthy young sugarcane plantation"
+         class="absolute inset-0 w-full h-full object-cover">
+
+    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+
+    <div class="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
+      <h3 class="text-3xl font-bold mb-3">Join CaneTracker</h3>
+      <p class="text-lg opacity-90 leading-relaxed">
+        Take control of your sugarcane farm with powerful tools designed for modern plantation owners.
+      </p>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE - FORM -->
+  <div class="w-full lg:w-1/2 flex items-center justify-center p-8 bg-white">
+    <div class="w-full max-w-md">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-3 mb-8">
+        <div class="bg-green-700 p-2.5 rounded-full">
+          <mat-icon class="text-white">eco</mat-icon>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold text-green-800">CaneTracker</h1>
+          <p class="text-sm text-gray-500">Track. Manage. Grow.</p>
+        </div>
+      </div>
+
+      <h2 class="text-3xl font-bold text-gray-800 mb-2">Create Account</h2>
+      <p class="text-gray-500 mb-8">Start managing your sugarcane plantation today</p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4">
+
+        <!-- Full Name -->
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="fullName" placeholder="John Doe">
+          <mat-icon matPrefix>person</mat-icon>
+        </mat-form-field>
+
+        <!-- Email -->
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Email address</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="you@example.com">
+          <mat-icon matPrefix>email</mat-icon>
+        </mat-form-field>
+
+        <!-- Password -->
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Password</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+          <mat-icon matPrefix>lock</mat-icon>
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <!-- Confirm Password -->
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Confirm Password</mat-label>
+          <input matInput [type]="hideConfirmPassword ? 'password' : 'text'" formControlName="confirmPassword">
+          <mat-icon matPrefix>lock</mat-icon>
+          <button mat-icon-button matSuffix type="button" (click)="hideConfirmPassword = !hideConfirmPassword">
+            <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+
+
+        <button mat-raised-button
+                color="primary"
+                class="w-full !bg-green-700 !text-white !py-3 !text-base mt-2"
+                [disabled]="form.invalid || isLoading">
+          @if (isLoading) {
+            Creating account...
+          } @else {
+            Create Account
+          }
+        </button>
+      </form>
+
+      <div class="mt-8 grid grid-cols-2 gap-4">
+        <p class="text-center text-gray-600">
+          Already have an account?
+          <a routerLink="/auth/login" class="text-green-700 font-semibold hover:underline">
+             Sign In
+          </a>
+        </p>
+        <p class="text-center text-gray-600">
+          <a routerLink="/auth/forgot-password" class="text-green-700 font-semibold hover:underline">
+            Forgot Password?
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div>
