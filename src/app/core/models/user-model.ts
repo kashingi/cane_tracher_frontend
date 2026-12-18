@@ -4,4 +4,12 @@ export interface UserModel {
   email: string;
   role: string;
   active?: boolean;
+  emailVerified?: boolean;
+  createdAt?: string;
+}
+
+export interface UpdateUserDto {
+  fullName?: string;
+  role?: string;
+  active?: boolean;
 }

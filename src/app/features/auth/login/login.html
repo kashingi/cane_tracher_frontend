@@ -2,7 +2,7 @@
 
     <!-- LEFT SIDE - IMAGE -->
     <div class="hidden lg:block lg:w-1/2 relative">
-        <img src="/assets/sugarcane_photo.png" alt="Healthy young sugarcane plantation"
+        <img src="/assets/sugarcane_photo.jpeg" alt="Healthy young sugarcane plantation"
             class="absolute inset-0 w-full h-full object-cover">
 
         <!-- Dark overlay for better text readability if needed -->
@@ -61,12 +61,18 @@
                 </button>
             </form>
 
-            <p class="mt-8 text-center text-gray-600">
-                Don't have an account?
-                <a routerLink="/auth/signup" class="text-green-700 font-semibold hover:underline">
-                    Create account
-                </a>
-            </p>
+            <div class="mt-8 grid grid-cols-2 gap-4">
+                <p class="text-center text-gray-600">
+                    <a routerLink="/auth/signup" class="text-green-700 font-semibold hover:underline">
+                        Create account
+                    </a>
+                </p>
+                <p class="text-center text-gray-600">
+                    <a routerLink="/auth/forgot-password" class="text-green-700 font-semibold hover:underline">
+                        Forgot Password?
+                    </a>
+                </p>
+            </div>
         </div>
     </div>
 

@@ -7,5 +7,18 @@ export const routes: Routes = [
     path: 'auth',
     loadChildren: () => import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
   },
-  { path: '', component: MainLaylout, canActivate: [authGuard] }
+  {
+    path: '', component: MainLaylout, canActivate: [authGuard],
+    children: [
+      {
+        path: 'dashboard', loadChildren: () => import('./features/dashboard/dashboard.routes').then((m)=> m.DASHBOARD_ROUTES)
+      },
+      {
+        path: 'users', loadChildren: () => import('./features/users/user.routes').then((m)=> m.USERS_ROUTES)
+      },
+      {
+        path: 'plantations', loadChildren: () => import('./features/plantations/plantations.routes').then((m)=> m.PLANTATIONS_ROUTES)
+      }
+    ]
+  }
 ];

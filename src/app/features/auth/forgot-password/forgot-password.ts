@@ -50,6 +50,7 @@ export class ForgotPassword {
       next: (resp: any) => {
         this.isLoading = false;
         this.snackbar.success(resp?.message, 'Close');
+        this.router.navigate(['/auth/login']);
         this.form.reset();
       },
       error: (err: any) => {

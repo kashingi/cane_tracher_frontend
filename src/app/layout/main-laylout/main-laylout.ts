@@ -24,6 +24,7 @@ export class MainLaylout {
 
   menuItems = [
     { label: 'Dashboard', icon: 'dashboard', route: '/dashboard' },
+    { label: 'User Management', icon: 'people', route: '/users' },
     { label: 'Plantations', icon: 'agriculture', route: '/plantations' },
     { label: 'Field Operations', icon: 'grass', route: '/field-operations' },
     { label: 'Expenses', icon: 'payments', route: '/expenses' },

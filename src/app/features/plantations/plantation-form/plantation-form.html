@@ -1,0 +1,74 @@
+<div class="max-w-3xl mx-auto">
+
+    <div class="mb-6">
+        <a routerLink="/plantations" class="text-green-700 flex items-center gap-1 hover:underline">
+            <mat-icon>arrow_back</mat-icon>
+            Back to Plantations
+        </a>
+        <h1 class="text-3xl font-bold text-gray-800 mt-3">{{ pageTitle }}</h1>
+    </div>
+
+    <mat-card>
+        <mat-card-content class="p-6">
+            <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5">
+
+                <mat-form-field appearance="outline" class="w-full">
+                    <mat-label>Location Name</mat-label>
+                    <input matInput formControlName="locationName" placeholder="e.g. Greenfields, Valley View">
+                </mat-form-field>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <mat-form-field appearance="outline" class="w-full">
+                        <mat-label>Total Acres</mat-label>
+                        <input matInput type="number" formControlName="totalAcres" step="0.01">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                        <mat-label>Leasing Start Date</mat-label>
+                        <input matInput [matDatepicker]="picker" formControlName="leasingStartDate">
+                        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                    </mat-form-field>
+                </div>
+
+                <mat-form-field appearance="outline" class="w-full">
+                    <mat-label>Status</mat-label>
+                    <mat-select formControlName="status">
+                        <mat-option value="ACTIVE">ACTIVE</mat-option>
+                        <mat-option value="INACTIVE">INACTIVE</mat-option>
+                        <mat-option value="HARVESTED">HARVESTED</mat-option>
+                        <mat-option value="LEASE_EXPIRED">LEASE EXPIRED</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <!-- Owner ID field - mainly for ADMIN -->
+                <!-- OWNER SELECTION -->
+                <mat-form-field appearance="outline" class="w-full">
+                    <mat-label>Owner</mat-label>
+
+                    @if (isEditMode) {
+                    <!-- Edit Mode: Show current owner name (read-only style) -->
+                    <input matInput [value]="currentOwnerName" readonly>
+                    }
+
+                    <!-- Dropdown (always available for ADMIN) -->
+                    <mat-select formControlName="ownerId" placeholder="Select Owner">
+                        @for (owner of owners; track owner.id) {
+                        <mat-option [value]="owner.id">
+                            {{ owner.fullName }} ({{ owner.role }})
+                        </mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+
+                <div class="flex justify-end gap-3 pt-4">
+                    <button mat-stroked-button type="button" routerLink="/plantations">Cancel</button>
+                    <button mat-raised-button class="!bg-green-700 !text-white" [disabled]="form.invalid || isLoading">
+                        {{ isLoading ? 'Saving...' : (isEditMode ? 'Update Plantation' : 'Create Plantation') }}
+                    </button>
+                </div>
+
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>

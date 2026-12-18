@@ -36,10 +36,22 @@ export class AuthService {
     );
   }
 
-  forgotPassword(email: string) {
+  verifyEmail(token: string): Observable<any> {
+    const verifyEmailUrl = `${this.apiUrl}/auth/verify-email?token=${token}`;
+    
+    return this.httpClient.post(verifyEmailUrl, {});
+  }
+
+  forgotPassword(email: string): Observable<any> {
     const forgotPasswordUrl = `${this.apiUrl}/auth/forgot-password`;
     
     return this.httpClient.post(forgotPasswordUrl, { email });
+  }
+
+  getUsersForOwnerAssignment(): Observable<UserModel[]> {
+    const getUsersUrl = `${this.apiUrl}/users/getOwners`;
+
+    return this.httpClient.get<UserModel[]>(getUsersUrl);
   }
 
   logout() {

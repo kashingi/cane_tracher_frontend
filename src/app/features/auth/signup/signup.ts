@@ -58,13 +58,13 @@ export class Signup {
       fullName: this.form.value.fullName, 
       email: this.form.value.email,
       password: this.form.value.password,
-      confirmPassword: this.form.value.confirmPassword
     }
-
     this.authService.signup(payload).subscribe({
       next: (resp: any) => {
+        console.log('Signup successful:', resp);
         this.isLoading = false;
         this.snackbar.success(resp.message, 'Close');
+        this.router.navigate(['/auth/login']);
         this.form.reset();
       },
       error: (err: any) => {

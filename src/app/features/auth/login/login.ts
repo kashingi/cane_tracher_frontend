@@ -54,7 +54,7 @@ export class Login {
       next: (resp: any) => {
         this.isLoading = false;
         this.router.navigate(['/dashboard']),
-        this.snackbar.success(resp.message, 'Close');
+        this.snackbar.success('Welcome back', 'Close');
       },
       error: (err: any) => {
         this.isLoading = false;
