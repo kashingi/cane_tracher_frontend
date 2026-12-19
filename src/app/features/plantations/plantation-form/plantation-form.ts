@@ -99,6 +99,7 @@ export class PlantationForm {
         // Set owner name for display
         this.currentOwnerName = data.owner?.fullName;
         console.log('Current Owner Name:', this.currentOwnerName);
+        console.log('Owner Data', data.owner);
       }
     });
   }

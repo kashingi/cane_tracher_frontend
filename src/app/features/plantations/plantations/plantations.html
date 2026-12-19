@@ -74,8 +74,11 @@
                 <a [routerLink]="['edit', row.id]" mat-icon-button color="primary" matTooltip="Edit">
                   <mat-icon>edit</mat-icon>
                 </a>
-                <button mat-icon-button color="warn" (click)="deletePlantation(row.id)" matTooltip="Deactivate">
-                  <mat-icon>delete</mat-icon>
+                <button mat-icon-button
+                        [color]="row.status === 'ACTIVE' ? 'warn' : 'primary'"
+                        (click)="togglePlantationStatus(row)"
+                        [matTooltip]="row.status === 'ACTIVE' ? 'Deactivate plantation' : 'Activate plantation'">
+                  <mat-icon>{{ row.status === 'ACTIVE' ? 'toggle_on' : 'toggle_off' }}</mat-icon>
                 </button>
               </div>
             </td>

@@ -55,7 +55,7 @@
                     <mat-select formControlName="ownerId" placeholder="Select Owner">
                         @for (owner of owners; track owner.id) {
                         <mat-option [value]="owner.id">
-                            {{ owner.fullName }} ({{ owner.role }})
+                            {{ owner.fullName }}
                         </mat-option>
                         }
                     </mat-select>
