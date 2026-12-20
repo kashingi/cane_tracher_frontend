@@ -4,6 +4,6 @@ import { OperationForm } from "./operation-form/operation-form";
 
 export const FIELD_OPERATIONS_ROUTES: Routes = [
   { path: '', component: FieldOperations},
-  { path: 'new', component: FieldOperations },
+  { path: 'new', component: OperationForm },
   { path: 'edit/:id', component: OperationForm }
 ];

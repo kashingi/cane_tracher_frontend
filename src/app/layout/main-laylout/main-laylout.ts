@@ -20,7 +20,7 @@ import { MatMenuModule } from '@angular/material/menu';
 })
 export class MainLaylout {
 
-  constructor(public authService: AuthService) {}
+  constructor(public authService: AuthService) { }
 
   menuItems = [
     { label: 'Dashboard', icon: 'dashboard', route: '/dashboard' },
@@ -28,6 +28,7 @@ export class MainLaylout {
     { label: 'Plantations', icon: 'agriculture', route: '/plantations' },
     { label: 'Field Operations', icon: 'grass', route: '/field-operations' },
     { label: 'Expenses', icon: 'payments', route: '/expenses' },
+    { label: 'Revenues', icon: 'point_of_sale', route: '/revenues' },
     { label: 'Stock Management', icon: 'inventory_2', route: '/stock' },
     { label: 'Production', icon: 'analytics', route: '/production' },
     { label: 'Reports', icon: 'assessment', route: '/reports' },

@@ -1,0 +1,61 @@
+<div class="max-w-3xl mx-auto">
+
+    <div class="mb-6">
+        <a routerLink="/expenses" class="text-green-700 flex items-center gap-1 hover:underline">
+            <mat-icon>arrow_back</mat-icon>
+            Back to Expenses
+        </a>
+        <h1 class="text-3xl font-bold text-gray-800 mt-3">{{ pageTitle }}</h1>
+    </div>
+
+    <mat-card>
+        <mat-card-content class="p-6">
+            <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5">
+
+                <mat-form-field appearance="outline" class="w-full">
+                    <mat-label>Plantation</mat-label>
+                    <mat-select formControlName="plantationId">
+                        @for (p of plantations; track p.id) {
+                        <mat-option [value]="p.id">{{ p.locationName }}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-full">
+                    <mat-label>Category</mat-label>
+                    <mat-select formControlName="category">
+                        @for (cat of categories; track cat) {
+                        <mat-option [value]="cat">{{ cat.replace('_', ' ') }}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <mat-form-field appearance="outline" class="w-full">
+                        <mat-label>Transaction Date</mat-label>
+                        <input matInput [matDatepicker]="picker" formControlName="transactionDate">
+                        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-full">
+                        <mat-label>Amount (KES)</mat-label>
+                        <input matInput type="number" formControlName="amount" step="0.01">
+                    </mat-form-field>
+                </div>
+
+                <mat-form-field appearance="outline" class="w-full">
+                    <mat-label>Description</mat-label>
+                    <textarea matInput formControlName="description" rows="3"></textarea>
+                </mat-form-field>
+
+                <div class="flex justify-end gap-3 pt-4">
+                    <button mat-stroked-button type="button" routerLink="/expenses">Cancel</button>
+                    <button mat-raised-button class="!bg-green-700 !text-white" [disabled]="form.invalid || isLoading">
+                        {{ isLoading ? 'Saving...' : (isEditMode ? 'Update Expense' : 'Save Expense') }}
+                    </button>
+                </div>
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>
